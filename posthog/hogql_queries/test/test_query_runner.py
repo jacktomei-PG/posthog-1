@@ -286,6 +286,7 @@ class TestQueryRunner(BaseTest):
                 "sessionPropertyPreAggregation": False,
                 "sessionTableVersion": SessionTableVersion.AUTO,
                 "sessionsV2JoinMode": SessionsV2JoinMode.UUID,
+                "useEndpointsClusterForMaterializedViewOnlyQueries": False,
                 "useMaterializedViews": True,
             },
             "products_modifiers": {
@@ -365,7 +366,7 @@ class TestQueryRunner(BaseTest):
         runner = TestQueryRunner(query={"some_attr": "bla"}, team=team)
 
         cache_key = runner.get_cache_key()
-        assert cache_key == "cache_42_13ab830e775c41ee3ae4b45c386e6064d74eec55fb93092732c0bb305d7e980f"
+        assert cache_key == "cache_42_27f711c65fe4ac9828d73c2056ac6f09cdda4769fc347e0add6ba30c7f69cab9"
 
     def test_cache_key_runner_subclass(self):
         TestQueryRunner = self.setup_test_query_runner_class()
@@ -379,7 +380,7 @@ class TestQueryRunner(BaseTest):
         runner = TestSubclassQueryRunner(query={"some_attr": "bla"}, team=team)
 
         cache_key = runner.get_cache_key()
-        assert cache_key == "cache_42_b624e873acbdc9829f0973b4dc14424bb26e3b5c36c11387ce24e9ff3bea2a00"
+        assert cache_key == "cache_42_d29b758d2f988b37fa6dc0628de038b45d65bcd9b818c18d9d97ae30248d5b4a"
 
     def test_cache_key_different_timezone(self):
         TestQueryRunner = self.setup_test_query_runner_class()
@@ -390,7 +391,7 @@ class TestQueryRunner(BaseTest):
         runner = TestQueryRunner(query={"some_attr": "bla"}, team=team)
 
         cache_key = runner.get_cache_key()
-        assert cache_key == "cache_42_473689ec17cc982383519776503e498bd0e44f16e6b6f0073412599254a69aba"
+        assert cache_key == "cache_42_e4b76128de4fb9db2c87808e542362fb6e47ca9a06f0dab13dcf22cf515b44f9"
 
     def test_cache_payload_omits_object_restrictions_when_unrestricted(self):
         TestQueryRunner = self.setup_test_query_runner_class()
